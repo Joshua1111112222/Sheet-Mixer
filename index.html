@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sheet Mixer</title>
+<meta name="theme-color" content="#17151f">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Sheet Mixer</h1><button id="install" hidden>Install app</button></header>
+<main>
+<section>
+  <h2>1. Song</h2>
+  <div class="row"><input id="link" type="url" placeholder="Paste a YouTube link" autocomplete="off"><button id="load" class="primary">Load</button></div>
+  <div id="videoBox" hidden><div id="player"></div></div>
+  <p class="msg" id="videoMsg" role="status"></p>
+</section>
+<section>
+  <h2>2. Sheet music</h2>
+  <label class="drop" id="drop">Choose screenshots, or drop / paste them here
+    <input id="files" type="file" multiple accept="image/*,.mid,.midi,.xml,.musicxml,.mxl"></label>
+  <p class="hint">Select pages in order. Clean printed piano music reads best; crop out titles and lyrics if you can. MIDI and MusicXML files import exactly.</p>
+  <div class="row wrap">
+    <label>Beats per bar <select id="beats"><option>2</option><option>3</option><option selected>4</option><option>6</option></select></label>
+    <label>Key <select id="key"></select></label>
+    <button id="clear">Clear sheet</button>
+  </div>
+  <p class="msg" id="sheetMsg" role="status"></p>
+  <div id="editor" hidden>
+    <p class="hint">Check the blue marks against your sheet. Tap a mark to fix it, or tap empty space on a staff to add a missed note.</p>
+    <div class="row wrap tools">
+      <button data-act="up">Pitch ▲</button><button data-act="down">Pitch ▼</button>
+      <button data-act="sharp">♯</button><button data-act="flat">♭</button><button data-act="natural">♮</button>
+      <select id="dur" aria-label="Note length"><option value="4">Whole</option><option value="2">Half</option><option value="1" selected>Quarter</option><option value="0.5">8th</option><option value="0.25">16th</option></select>
+      <button data-act="dot">Dot</button><button data-act="rest">Note / rest</button><button data-act="del">Delete</button>
+    </div>
+  </div>
+  <div id="pages"></div>
+</section>
+<section>
+  <h2>3. Line them up</h2>
+  <ol class="hint">
+    <li>Press Play. When you hear the sheet's <b>first note</b>, press <b>First note is now</b>.</li>
+    <li>Later in the song, when a bar begins, type its number and press <b>Bar starts now</b>. That matches the tempo.</li>
+    <li>Fine-tune until they sound as one.</li>
+  </ol>
+  <button id="markStart" class="big">First note is now</button>
+  <div class="stat"><span>Sheet starts at</span><output id="offsetOut">0.00 s</output></div>
+  <div class="row nudge" id="nudge">
+    <button data-n="-0.5">−0.5</button><button data-n="-0.05">−0.05</button><button data-n="-0.01">−0.01</button>
+    <button data-n="0.01">+0.01</button><button data-n="0.05">+0.05</button><button data-n="0.5">+0.5</button>
+  </div>
+  <p class="hint">Piano early? Press +. Piano late? Press −.</p>
+  <div class="row wrap">
+    <label>Tempo (BPM) <input id="bpm" type="number" min="30" max="300" step="0.1" value="100"></label>
+    <button id="tap">Tap the beat</button>
+    <button data-mult="0.5">½×</button><button data-mult="2">2×</button>
+  </div>
+  <div class="row wrap"><label>Bar <input id="barNo" type="number" min="2" value="5"></label><button id="markBar">Bar starts now</button></div>
+  <p class="msg" id="syncMsg" role="status"></p>
+</section>
+</main>
+<footer>
+  <div class="row">
+    <button id="play" class="primary">Play</button><button id="restart" aria-label="Restart">⏮</button>
+    <span id="clock">0:00.0</span><span id="barNow"></span>
+  </div>
+  <div class="row mix"><span>Video</span><input id="mix" type="range" min="0" max="100" value="50" aria-label="Balance between video and piano"><span>Piano</span></div>
+  <div class="row mix"><span>Volume</span><input id="vol" type="range" min="0" max="100" value="80" aria-label="Overall volume"><button id="solo">Test piano only</button></div>
+</footer>
+<script src="omr.js"></script>
+<script src="importers.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

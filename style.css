@@ -1,0 +1,26 @@
+:root{--bg:#17151f;--card:#221f2e;--line:#37324a;--text:#f0edf7;--dim:#a9a2bd;--acc:#ffb547}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,sans-serif;padding-bottom:180px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;max-width:920px;margin:auto}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 10px}
+main{max-width:920px;margin:auto;padding:0 12px;display:grid;gap:12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+button,input,select{font:inherit;color:var(--text);background:#2d2940;border:1px solid var(--line);border-radius:9px;padding:9px 12px;min-height:42px}
+button{cursor:pointer}button:active{transform:translateY(1px)}
+.primary,.big{background:var(--acc);color:#221500;border-color:var(--acc);font-weight:700}
+.big{width:100%;font-size:17px;padding:14px}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px}.wrap{flex-wrap:wrap}
+input[type=url]{flex:1;min-width:0}input[type=number]{width:90px}input[type=range]{flex:1;accent-color:var(--acc);padding:0;border:0;background:none;min-width:0}
+#videoBox{margin-top:10px;aspect-ratio:16/9;max-width:560px}#videoBox iframe,#player{width:100%;height:100%;border:0;border-radius:10px}
+.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;cursor:pointer}
+.drop.over{border-color:var(--acc)}.drop input{display:block;width:100%;margin-top:10px}
+.hint{color:var(--dim);font-size:13px;margin:8px 0}ol.hint{padding-left:18px}
+.msg{color:var(--acc);min-height:1em;margin:8px 0 0}
+#pages{overflow:auto;max-height:65vh;margin-top:10px}
+#pages canvas{display:block;width:100%;min-width:640px;background:#fff;border-radius:8px;margin-bottom:10px}
+.tools{position:sticky;top:0;background:var(--card);padding:4px 0;z-index:2}
+.stat{display:flex;justify-content:space-between;margin-top:12px}output{font-weight:700;font-variant-numeric:tabular-nums}
+.nudge button{flex:1;padding:8px 2px;min-width:0}
+footer{position:fixed;left:0;right:0;bottom:0;background:#100e17;border-top:1px solid var(--line);padding:6px 14px calc(10px + env(safe-area-inset-bottom));z-index:5}
+footer>div{max-width:890px;margin:8px auto 0}
+.mix span:first-child{width:56px}#clock{font-variant-numeric:tabular-nums}#barNow{color:var(--dim)}
